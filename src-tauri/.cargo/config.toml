@@ -1,0 +1,3 @@
+# 8 GB machine: cap parallel rustc jobs so a cold build doesn't swap.
+[build]
+jobs = 2

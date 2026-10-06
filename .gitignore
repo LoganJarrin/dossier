@@ -1,0 +1,40 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Dossier
+.env
+.env.*
+*.sqlite3*
+
+# Locally installed agent skills (npx skills add)
+.agents/
+.claude/skills/
+skills-lock.json
+
+# Owner-private config: personal.toml (copied into the app data folder),
+# signing.env (the signing identity ship.sh uses), and the bundle identifier
+# override ship.sh passes to tauri build.
+/personal/
+/src-tauri/tauri.local.conf.json

@@ -1,0 +1,116 @@
+[package]
+name = "dossier"
+version = "0.1.0"
+description = "Personal control room: agents across repos, study, workouts, calendar, mail and news."
+authors = ["Logan Jarrin"]
+edition = "2021"
+rust-version = "1.90"
+
+[lib]
+# The `_lib` suffix keeps the lib name distinct from the bin name (cargo#8519 on Windows).
+name = "dossier_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-window-state = "2"
+tauri-plugin-dialog = "2"
+# ambient: global quick-capture shortcut (2.4.x is the Tauri 2 line; 3.x targets Tauri 3)
+tauri-plugin-global-shortcut = "~2.4.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.40", features = ["bundled"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-util", "sync", "time", "net", "fs"] }
+thiserror = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+keyring = "4"
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls", "gzip", "stream", "form", "query"] }
+log = "0.4"
+# integrations
+oauth2 = { version = "5.0.0", default-features = false }
+feed-rs = "3.0.0"
+regex = "1.13.1"
+base64 = "0.22"
+# App Store Connect: ES256 signing of the API token from the team key's
+# PKCS#8 .p8 (ring 0.17.14 is already in Cargo.lock via rustls-webpki).
+ring = "0.17.14"
+# mail reader: decode message bodies in their declared charset (already in
+# Cargo.lock via quick-xml).
+encoding_rs = "0.8"
+url = "2.5.8"
+# news: readable text of linked articles (Mozilla Readability port). dom_query
+# 0.28 / html5ever 0.39 are already in Cargo.lock via tauri-utils and wry.
+dom_smoothie = "0.18.2"
+dom_query = "0.28"
+dirs = "7"
+# personal.toml (core::personal); 1.1.6 is already in Cargo.lock via cargo_toml.
+toml = "=1.1.6"
+# study
+zip = { version = "9.4", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+chrono-tz = "0.10.4"
+iana-time-zone = "0.1.65"
+# iCal feeds: RFC 5545 recurrence expansion (same chrono / chrono-tz 0.10 as above)
+rrule = "0.14.0"
+# workouts: read-only import from progress's Neon Postgres over rustls
+tokio-postgres = "0.7.18"
+tokio-postgres-rustls = { version = "0.14.0", features = ["aws-lc-rs"] }
+# prefer-post-quantum: offer the X25519MLKEM768 hybrid key exchange first
+# (NIST ML-KEM); servers without it fall back to X25519.
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12"] }
+webpki-roots = "1.0.9"
+# storage: statvfs and background thread priority for the disk scan (already in
+# Cargo.lock via tokio), and the macOS Trash (NSFileManager) for cleanups.
+libc = "0.2"
+trash = "5.2.9"
+# agents: the thread page's terminal (the owner's shell on a PTY). 0.9.0 was
+# released 2025-02-11; it brings nix 0.28 next to the 0.31 already locked.
+portable-pty = "=0.9.0"
+tauri-specta = { version = "=2.0.0-rc.29", features = ["derive", "typescript"] }
+specta = { version = "=2.0.0-rc.28", features = ["derive", "chrono", "serde_json", "uuid"] }
+specta-typescript = "=0.0.15"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = "2"
+
+# Already pulled in by keyring's apple store (same 3.x in Cargo.lock). Used
+# directly so core/secrets.rs can test that an item exists without reading its
+# protected data, and can recognise the OSStatus codes behind keychain denials.
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"
+# ambient: the notch box and quick capture are NSPanels (above the menu bar,
+# all Spaces, non-activating). objc2-* are already in Cargo.lock via tauri and
+# are used directly to read NSScreen safe-area insets and the mouse location.
+tauri-nspanel = "=2.1.0"
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-foundation = "0.3"
+
+# Cargo's built-in lint, made explicit so it is visible here.
+[lints.cargo]
+unused_dependencies = "warn"
+
+[profile.dev]
+debug = "line-tables-only"
+incremental = true
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+[profile.release]
+# Personal app on an 8 GB machine: favour fast incremental rebuilds over the
+# last few percent of runtime speed. `pnpm ship` uses this profile.
+opt-level = 2
+codegen-units = 16
+incremental = true
+lto = false
+# Unwind so a panic in one background task (a sync, a feed parse) ends that
+# task only; with abort it took the whole app down.
+panic = "unwind"
+strip = true

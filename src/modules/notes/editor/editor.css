@@ -1,0 +1,19 @@
+/* BlockNote inside Dossier: Inter, our tokens, no extra card chrome. */
+.dossier-editor .bn-container {
+  --bn-font-family: var(--font-sans);
+  --bn-border-radius: 6px;
+}
+.dossier-editor .bn-editor {
+  background: transparent;
+  color: var(--foreground);
+  padding-inline: 54px 24px;
+  font-size: 15px;
+}
+.dossier-editor .bn-inline-content code,
+.dossier-editor pre,
+.dossier-editor code {
+  font-family: var(--font-mono);
+}
+.dossier-editor [data-content-type="codeBlock"] {
+  border-radius: 6px;
+}

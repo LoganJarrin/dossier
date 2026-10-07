@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "ambient",
+  "description": "Notch box and quick capture windows: they only listen for ambient:// events; everything else goes through ambient_* commands in Rust.",
+  "windows": [
+    "notch",
+    "capture"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
+}

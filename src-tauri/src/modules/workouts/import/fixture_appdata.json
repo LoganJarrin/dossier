@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "logs": {
+    "2026-09-07": {
+      "date": "2026-09-07",
+      "sets": {
+        "mon-incline": [
+          { "weight": "60", "reps": "8" },
+          { "weight": 62.5, "reps": "7" },
+          { "weight": "", "reps": "", "skipped": true }
+        ],
+        "mon-pull": [{ "weight": "", "reps": "10" }, { "weight": "5", "reps": 8 }],
+        "mon-empty": [{ "weight": "", "reps": "" }]
+      },
+      "skipped": { "cardio": true, "mon-fly": true, "mon-pull": false },
+      "exNotes": { "mon-incline": "felt strong", "mon-pull": "" },
+      "variant": { "mon-pull": "Neutral-grip pulldown" },
+      "swaps": { "mon-fly": "Cable fly" },
+      "meals": { "breakfast": true, "lunch": false },
+      "mealSkipped": { "lunch": true },
+      "mealAlt": { "dinner": { "id": "dinner", "name": "Pizza", "protein": 40, "calories": 1200 } },
+      "extras": [{ "id": "f1", "name": "Protein bar", "protein": "20", "calories": 250 }],
+      "creatine": true,
+      "vacation": false,
+      "cardio": false,
+      "sleep": "",
+      "notes": "good session"
+    },
+    "2026-09-08": {
+      "date": "2026-09-08",
+      "sets": {},
+      "skipped": {},
+      "exNotes": {},
+      "variant": {},
+      "swaps": {},
+      "meals": {},
+      "extras": [],
+      "creatine": true,
+      "vacation": true,
+      "cardio": true,
+      "sleep": "8h",
+      "notes": ""
+    },
+    "not-a-date": {}
+  },
+  "weights": [
+    { "date": "2026-09-07", "kg": 64.2 },
+    { "date": "2026-09-08", "kg": "64.6" },
+    { "date": "2026-09-09", "kg": -1 }
+  ],
+  "settings": {
+    "startDate": "2026-09-01",
+    "programDays": 55,
+    "targetWeeklyGain": 0.3,
+    "exerciseSwaps": { "mon-incline": { "name": "DB press", "from": "2026-09-10" } },
+    "savedFoods": [{ "id": "s_protein-bar", "name": "Protein bar", "protein": 20, "calories": 250 }],
+    "autofill": true
+  },
+  "program": [
+    {
+      "id": "mon",
+      "dow": 1,
+      "title": "Upper A",
+      "tag": "Upper",
+      "exercises": [
+        { "id": "mon-incline", "name": "Plate-loaded incline press", "sets": 3, "repLow": 6, "repHigh": 10 },
+        {
+          "id": "mon-pull",
+          "name": "Pull-ups / pulldown",
+          "sets": "2",
+          "repLow": 6,
+          "repHigh": 12,
+          "bodyweight": true,
+          "added": true,
+          "variants": ["Pull-ups", "Neutral-grip pulldown"]
+        },
+        { "id": "mon-fly", "name": "Pec fly", "sets": 2, "repLow": 12, "repHigh": 15, "muscle": "chest" }
+      ]
+    }
+  ],
+  "updatedAt": "2026-09-08T10:00:00.000Z"
+}

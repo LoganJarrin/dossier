@@ -1,0 +1,33 @@
+{
+  "data": {
+    "repository": {
+      "pullRequest": {
+        "state": "OPEN",
+        "isDraft": false,
+        "mergeable": "MERGEABLE",
+        "reviewDecision": "REVIEW_REQUIRED",
+        "baseRefName": "main",
+        "headRefName": "dossier/login-a1b2",
+        "headRefOid": "cc36d32a212a2b8b6611fb73549fe6d04fb6ec38",
+        "isCrossRepository": false,
+        "reviews": {
+          "nodes": [
+            { "databaseId": 2023457056, "state": "APPROVED", "body": "", "url": "https://github.com/o/r/pull/9#pullrequestreview-2023457056", "author": { "__typename": "User", "login": "alice" } }
+          ]
+        },
+        "comments": {
+          "nodes": [
+            { "databaseId": 2080158371, "body": "Deployed to preview.", "url": "https://github.com/o/r/pull/9#issuecomment-2080158371", "author": { "__typename": "Bot", "login": "vercel" } }
+          ]
+        },
+        "reviewThreads": {
+          "nodes": [
+            { "isResolved": true, "comments": { "nodes": [
+              { "databaseId": 1583153997, "body": "Could you add a test?", "path": "src/login.ts", "line": 130, "url": "https://github.com/o/r/pull/9#discussion_r1583153997", "author": { "__typename": "User", "login": "alice" } }
+            ] } }
+          ]
+        }
+      }
+    }
+  }
+}

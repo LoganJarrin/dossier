@@ -1,0 +1,687 @@
+# Dossier's personal config: who you are, the repositories agents work in,
+# your study plan and timetable, and your training program and diet.
+#
+# Copy this file to `personal.toml` in Dossier's app data folder
+# (on macOS: ~/Library/Application Support/<bundle id>/personal.toml) and
+# edit it. Dossier reads it once at startup. When the file is missing or
+# invalid, Dossier logs why and uses this example instead, so it never stops
+# the app.
+#
+# Every list below only seeds Dossier's database (once, or by stable key), so
+# edits you make inside the app are kept. Keys marked "persisted" are stored
+# with your history: add a new key rather than renaming one.
+#
+# Everything in this example is made up.
+
+# ---------------------------------------------------------------------------
+# Who you are
+# ---------------------------------------------------------------------------
+[owner]
+# The Home greeting's name (until Settings sets another); 1-40 characters.
+name = "Alex"
+# Your GitHub logins; your pull requests count as yours.
+github_users = ["alex-doe-example"]
+# Optional: the Gmail account the mail presets watch. Without it they start off.
+email = "alex.doe@example.com"
+
+# ---------------------------------------------------------------------------
+# Repositories agents work in. Registered on first launch when none are, and
+# only those whose path is a git checkout.
+# ---------------------------------------------------------------------------
+[[repos]]
+# 1-60 letters, digits, '-', '_' or '.'; mail presets refer to it.
+name = "example-api"
+# ~/... or absolute.
+path = "~/code/example-api"
+# GitHub owner/repo.
+remote = "alex-doe-example/example-api"
+# Added to every agent's instructions in this repository.
+rules = "Node + Postgres, pnpm. Never run migrations against production."
+
+[[repos]]
+name = "example-web"
+path = "~/code/example-web"
+remote = "alex-doe-example/example-web"
+rules = "Vite + React. Run the unit tests before committing."
+
+# ---------------------------------------------------------------------------
+# Mail automations, seeded once: matching mail goes to a long-lived agent
+# thread in the repository. A preset starts enabled when owner.email is a
+# connected account and its repository is registered.
+# ---------------------------------------------------------------------------
+[[mail_presets]]
+name = "Deploy failures"
+# "sentry", "vercel" or "generic".
+kind = "vercel"
+# 1-10 sender addresses or domains.
+senders = ["vercel.com"]
+# Optional; literal strings ('...') keep backslashes as they are.
+subject_regex = '(?i)\b(failed|error)\b'
+# The repository (by name) the agent works in.
+repo = "example-web"
+thread_title = "Deploys"
+# "auto", "opus" or "fable".
+model = "auto"
+# Vercel deploy mail: project name -> repository name.
+[mail_presets.projects]
+example-web = "example-web"
+
+# ---------------------------------------------------------------------------
+# Study
+# ---------------------------------------------------------------------------
+[study]
+# Albert.io practice units, seeded once.
+albert_units = [
+  "Unit 1 · Limits and continuity",
+  "Unit 2 · Derivatives",
+  "Unit 3 · Integrals",
+]
+# The plan's prose, shown on the study pages. Each `## ` heading is a
+# section; a line `{{timeline:<list>}}` places that timeline table.
+plan_markdown = """
+## SAT
+
+Three practice sessions a week, forty questions each. Log every miss by domain and cause.
+
+{{timeline:sat}}
+
+**Target 1450.**
+
+## Courses
+
+- **Calculus** — practice sets before each test, not after.
+- **Physics** — the weekly problem sheet, every week.
+- **History** — one essay outline a week.
+
+> A bad test means: log the cause, ask for help, retake.
+
+## Build
+
+{{timeline:build}}
+
+## Validation
+
+- Show the robot at the school science fair
+
+## Applications
+
+Early applications are due on November 1. Essays start in June.
+
+## Thresholds
+
+- Physics below B at the semester → two help sessions a week
+"""
+
+# Tracked courses, in order. `kind` is a lowercase key, persisted with each
+# course (not "sat", "deep", "build" or "other"). `title_words` pick the kind
+# out of a class title on the school calendar; a title matching two courses
+# belongs to the first. Optional: `short_label` (charts and tutor subjects),
+# `albert = true` (practice sets per unit, from albert_units) or
+# `weekly_sheet = true` (an ungraded weekly sheet) on at most one course each,
+# `tutor_section` with `tutor_aliases` (the course's line in a tutor-session
+# summary, read for those practice details), and a `hint` or `callout` shown
+# under the course.
+[[study.courses]]
+name = "Calculus"
+kind = "precalc"
+title_words = ["calculus", "calc"]
+albert = true
+tutor_section = "CALC"
+tutor_aliases = ["calculus"]
+
+[[study.courses]]
+name = "Physics"
+kind = "physics"
+title_words = ["physics"]
+weekly_sheet = true
+tutor_section = "PHYSICS"
+tutor_aliases = ["physics1"]
+hint = "Below a B at the semester means two help sessions a week."
+
+[[study.courses]]
+name = "History"
+kind = "history"
+title_words = ["history"]
+callout = "Two evening sessions a week (Tuesday and Thursday) and the history videos every school day are checkboxes on the Today page."
+
+[study.sat]
+# The total score you aim for (400-1600).
+score_target = 1450
+# Practice questions to answer before the test, and per week to stay on pace.
+question_target = 1200
+weekly_pace = 100
+# The fewest days between two full practice tests.
+bluebook_min_spacing_days = 14
+
+# Project milestones (key persisted).
+[[study.milestones]]
+key = "m1"
+label = "M1 robot drives a straight line"
+target = "Oct 2026"
+
+[[study.milestones]]
+key = "m2"
+label = "M2 robot follows a wall"
+target = "Dec 2026"
+
+# The applications checklist (key persisted).
+[[study.app_checks]]
+key = "recs"
+label = "Two teacher recommendations asked"
+detail = "before the winter break"
+
+[[study.app_checks]]
+key = "essays"
+label = "Essays started"
+detail = "June 2027"
+
+# The timeline, seeded once. list: "sat", "apps" or "build"; day: YYYY-MM-DD.
+[[study.timeline]]
+list = "sat"
+when = "Oct 2026"
+what = "PSAT"
+day = "2026-10-14"
+
+[[study.timeline]]
+list = "sat"
+when = "Mar 2027"
+what = "SAT #1"
+day = "2027-03-13"
+
+[[study.timeline]]
+list = "apps"
+when = "Nov 1 2027"
+what = "Early applications due"
+day = "2027-11-01"
+
+[[study.timeline]]
+list = "build"
+when = "Oct–Nov"
+what = "Drive base and motor tests"
+
+# Resource links, seeded once. group: a course kind or "sat"; section:
+# "channel", "primary", "unit", "extra" or "link"; url: https://...,
+# pl:<YouTube playlist id> or v:<YouTube video id>.
+[[study.resources]]
+group = "precalc"
+section = "primary"
+label = "Calculus course notes"
+url = "https://example.com/calculus"
+note = "one chapter a week"
+
+[[study.resources]]
+group = "physics"
+section = "unit"
+label = "Kinematics videos"
+url = "pl:PLexample000000000000000000000001"
+
+[[study.resources]]
+group = "sat"
+section = "link"
+label = "Official practice tests"
+url = "https://example.com/sat-practice"
+note = "calibration only"
+
+# Optional texts on the study pages. Every page also has a generic default.
+# `rows` are property rows under the title: `tags` (tone "accent" or
+# "outline") and then `text`. `callout` and `hint` take **bold**.
+[study.pages.plan]
+description = "Sept 2026 → Jun 2027"
+# The Tracker section follows this plan section (last when absent).
+tracker_after = "Applications"
+# Plan section heading → title shown, and → a callout above its text.
+section_titles = { Validation = "Showing the work" }
+section_callouts = { SAT = "1,200 questions." }
+[[study.pages.plan.rows]]
+label = "Goal"
+tags = ["robot at the science fair"]
+tone = "accent"
+[[study.pages.plan.rows]]
+label = "SAT target"
+tags = ["1450"]
+
+# Also [study.pages.sat], .courses, .apps and .build, with `description`,
+# `rows`, `callout`, `hint` and (build) `empty`.
+[study.pages.resources]
+callout = "**Every school day:** watch the assigned history video before the evening session."
+# The order of the link groups (course kinds and "sat").
+groups = ["physics", "precalc", "history", "sat"]
+
+# The week grid's rows after the classes. Leave out to derive them from the
+# timetable. `text` spans the week; `cells` gives Mon–Fri.
+# [[study.week.rows]]
+# time = "5:00–6:30"
+# text = "Deep block"
+# [[study.week.weekend]]
+# day = "Sat"
+# text = "9:00–1:00 build"
+
+# How the school calendar names its periods. Class titles end in a section
+# number ("English 10 (1)"). Each prefix is optional: `free_period` shows as
+# "Free period", `tutorial` and `advisory` get their own grid rows (lunch is
+# the gap after advisory), `office_marker` is an all-day title shown as a tag.
+# `slots` orders the grid: p1–p9, "tutorial", "advisory", "lunch".
+[study.school]
+free_period = "Study Hall"
+tutorial = "Help"
+advisory = "Homeroom"
+office_marker = "Office"
+slots = ["p1", "tutorial", "p2", "advisory", "lunch", "p3", "p4"]
+
+# Subjects the tutor-session parser guesses from keywords, in order. A plain
+# keyword matches a whole word (or a word prefix from five letters); one
+# with a space or symbol matches anywhere. `labels` are other spellings of a
+# section label ("SPANISH II").
+[[study.tutor.subjects]]
+name = "Physics"
+keywords = ["physics", "incline", "tension", "force", "forces", "friction", "block", "pulley", "velocity", "accel", "acceleration", "kinematic", "newton", "torque", "momentum", "energy", "free-body", "fbd", "sign convention", "projectile", "kg", "normal force", "ramp", "worksheet"]
+labels = ["physics1", "physicshonors"]
+[[study.tutor.subjects]]
+name = "Calculus"
+keywords = ["calculus", "calc", "polynom", "factored", "factor", "zeros", "end behavior", "rational", "exponen", "logarithm", "log", "trig", "derivative", "integral", "limit", "albert", "rate of change", "h(x)", "f(x)", "g(x)", "asymptote", "inverse"]
+labels = ["math", "apcalc"]
+[[study.tutor.subjects]]
+name = "SAT"
+keywords = ["sat", "bluebook", "khan", "reading and writing", "r&w", "desmos"]
+[[study.tutor.subjects]]
+name = "History"
+keywords = ["history", "empire", "treaty", "revolution", "primary source", "dbq", "map"]
+labels = ["worldhistory"]
+[[study.tutor.subjects]]
+name = "English"
+keywords = ["english", "essay", "rhetoric", "thesis", "annotat", "poem", "novel", "literary"]
+labels = ["eng"]
+[[study.tutor.subjects]]
+name = "Spanish"
+keywords = ["spanish", "español", "espanol", "conjugat", "preterite", "subjunctive", "vocabulario"]
+labels = ["esp", "spanishii"]
+
+# The weekly timetable. Bell times (HH:MM, 24-hour) bound a morning block:
+# it starts at or after `arrive` and ends before period 1 (the early start
+# when there is one).
+[study.schedule.bell]
+arrive = "07:00"
+period_one = "08:00"
+period_one_early = "07:40"
+
+# One template per weekday ("sun" ... "sat"), across all entries. On a
+# weekday without school (from the school calendar), `school_only` blocks
+# drop out and `no_school_label` names the day.
+#
+# Blocks, in display order: `key` is persisted with each day's ticks;
+# `group` is a course kind, "deep", "sat", "build" or "other"; `start` and
+# `end` (both or neither) are HH:MM; `morning = true` marks the one
+# before-school block a day may have.
+[[study.schedule.days]]
+days = ["sun"]
+label = "Sunday · build"
+
+[[study.schedule.days.blocks]]
+key = "build"
+label = "Build"
+detail = "9:00–1:00"
+group = "build"
+start = "09:00"
+end = "13:00"
+
+[[study.schedule.days.blocks]]
+key = "satsec"
+label = "SAT practice section"
+detail = "2:00+ · only near a test date"
+group = "sat"
+
+[[study.schedule.days.blocks]]
+key = "review"
+label = "Weekly review"
+detail = "plan the week ahead"
+group = "other"
+
+[[study.schedule.days]]
+days = ["mon", "wed", "fri"]
+label = "Weekday"
+no_school_label = "Weekday · no school"
+
+[[study.schedule.days.blocks]]
+key = "vid"
+label = "History videos"
+detail = "two lecture videos · tick after the last one"
+group = "history"
+school_only = true
+
+[[study.schedule.days.blocks]]
+key = "e"
+label = "Deep block"
+detail = "5:00–6:30 · calculus practice set, physics problem sheet"
+group = "deep"
+start = "17:00"
+end = "18:30"
+
+[[study.schedule.days.blocks]]
+key = "s"
+label = "SAT session"
+detail = "7:00–8:00"
+group = "sat"
+start = "19:00"
+end = "20:00"
+
+[[study.schedule.days]]
+days = ["tue"]
+label = "Weekday · help session"
+no_school_label = "Weekday · no school"
+
+[[study.schedule.days.blocks]]
+key = "m"
+label = "Calculus morning"
+detail = "7:00, before period 1"
+group = "precalc"
+start = "07:00"
+end = "07:30"
+morning = true
+
+[[study.schedule.days.blocks]]
+key = "t"
+label = "Help session — Calculus"
+detail = "12:10–12:40 · bring specific problems"
+group = "precalc"
+start = "12:10"
+end = "12:40"
+school_only = true
+
+[[study.schedule.days.blocks]]
+key = "vid"
+label = "History videos"
+detail = "two lecture videos · tick after the last one"
+group = "history"
+school_only = true
+
+[[study.schedule.days.blocks]]
+key = "e"
+label = "Deep block"
+detail = "5:00–6:30 · calculus practice set, physics problem sheet"
+group = "deep"
+start = "17:00"
+end = "18:30"
+
+[[study.schedule.days.blocks]]
+key = "s"
+label = "History session"
+detail = "7:00–8:00"
+group = "history"
+start = "19:00"
+end = "20:00"
+
+[[study.schedule.days]]
+days = ["thu"]
+label = "Weekday · help session"
+no_school_label = "Weekday · no school"
+
+[[study.schedule.days.blocks]]
+key = "m"
+label = "Physics morning"
+detail = "7:00, before period 1"
+group = "physics"
+start = "07:00"
+end = "07:30"
+morning = true
+
+[[study.schedule.days.blocks]]
+key = "t"
+label = "Help session — Physics"
+detail = "12:10–12:40 · bring specific problems"
+group = "physics"
+start = "12:10"
+end = "12:40"
+school_only = true
+
+[[study.schedule.days.blocks]]
+key = "vid"
+label = "History videos"
+detail = "two lecture videos · tick after the last one"
+group = "history"
+school_only = true
+
+[[study.schedule.days.blocks]]
+key = "e"
+label = "Deep block"
+detail = "5:00–6:30 · calculus practice set, physics problem sheet"
+group = "deep"
+start = "17:00"
+end = "18:30"
+
+[[study.schedule.days.blocks]]
+key = "s"
+label = "History session"
+detail = "7:00–8:00"
+group = "history"
+start = "19:00"
+end = "20:00"
+
+[[study.schedule.days]]
+days = ["sat"]
+label = "Saturday · build"
+
+[[study.schedule.days.blocks]]
+key = "build"
+label = "Build"
+detail = "9:00–1:00"
+group = "build"
+start = "09:00"
+end = "13:00"
+
+[[study.schedule.days.blocks]]
+key = "gym"
+label = "Gym"
+detail = "2:00–3:30"
+group = "other"
+start = "14:00"
+end = "15:30"
+
+[[study.schedule.days.blocks]]
+key = "flex"
+label = "Flex block"
+detail = "afternoon · catch-up if owed"
+group = "build"
+
+# ---------------------------------------------------------------------------
+# Training and diet
+# ---------------------------------------------------------------------------
+[workouts]
+# Shown under the day's lifts.
+cardio_note = "Easy bike 15 min after every lift."
+# Bodyweight gain aimed for, kg per week.
+weekly_gain_target = 0.25
+
+# Daily habits (id persisted). schedule: "daily", or "training" (lifting days only).
+[[workouts.habits]]
+id = "creatine"
+name = "Creatine 5 g"
+detail = "Any time of day, rest days included."
+schedule = "daily"
+
+[[workouts.habits]]
+id = "incline"
+name = "Easy bike"
+detail = "15 min after every lift."
+schedule = "training"
+
+# Rotation pools by movement pattern. step: load increment in kg; a pinned
+# pool never rotates.
+[[workouts.pattern_pools]]
+id = "hpress"
+label = "Horizontal press"
+step = 2.5
+pool = ["Bench press", "DB bench press", "Machine chest press"]
+
+[[workouts.pattern_pools]]
+id = "vpull"
+label = "Vertical pull"
+step = 2.5
+pool = ["Lat pulldown", "Pull-up"]
+
+[[workouts.pattern_pools]]
+id = "squat"
+label = "Squat"
+step = 2.5
+pool = ["Back squat", "Leg press"]
+
+# Old lift names (normalised: lowercase, single spaces) a renamed lift still
+# answers to.
+[[workouts.aliases]]
+name = "Bench press"
+old_names = ["flat bench"]
+
+# Program versions, oldest first; each applies from its date. Exercise ids
+# are persisted with every logged set. mode: "weighted" (default), "bw"
+# (bodyweight) or "bw_plus" (bodyweight plus load). pattern: a pool id.
+[[workouts.program_versions]]
+from = "2026-09-01"
+
+[[workouts.program_versions.days]]
+id = "mon"
+dow = 1
+title = "Push"
+tag = "Chest / Shoulders / Triceps"
+
+[[workouts.program_versions.days.exercises]]
+id = "mon-bench"
+name = "Bench press"
+sets = 3
+rep_low = 6
+rep_high = 8
+muscle = "chest"
+pattern = "hpress"
+
+[[workouts.program_versions.days.exercises]]
+id = "mon-ohp"
+name = "Overhead press"
+sets = 3
+rep_low = 8
+rep_high = 10
+muscle = "shoulders"
+
+[[workouts.program_versions.days.exercises]]
+id = "mon-pushdown"
+name = "Tricep pushdown"
+sets = 3
+rep_low = 10
+rep_high = 12
+muscle = "triceps"
+
+[[workouts.program_versions.days]]
+id = "wed"
+dow = 3
+title = "Pull"
+tag = "Back / Biceps"
+
+[[workouts.program_versions.days.exercises]]
+id = "wed-pulldown"
+name = "Lat pulldown"
+sets = 3
+rep_low = 8
+rep_high = 10
+muscle = "back"
+pattern = "vpull"
+
+[[workouts.program_versions.days.exercises]]
+id = "wed-row"
+name = "Seated cable row"
+sets = 3
+rep_low = 8
+rep_high = 12
+muscle = "back"
+
+[[workouts.program_versions.days.exercises]]
+id = "wed-curl"
+name = "DB curl"
+sets = 3
+rep_low = 10
+rep_high = 12
+muscle = "biceps"
+
+[[workouts.program_versions.days]]
+id = "fri"
+dow = 5
+title = "Legs"
+tag = "Quads / Posterior"
+
+[[workouts.program_versions.days.exercises]]
+id = "fri-squat"
+name = "Back squat"
+sets = 3
+rep_low = 5
+rep_high = 8
+muscle = "quads"
+pattern = "squat"
+
+[[workouts.program_versions.days.exercises]]
+id = "fri-rdl"
+name = "RDL"
+sets = 3
+rep_low = 8
+rep_high = 10
+muscle = "hamstrings"
+note = "Slow on the way down."
+
+[[workouts.program_versions.days.exercises]]
+id = "fri-legraise"
+name = "Hanging leg raise"
+sets = 3
+rep_low = 10
+rep_high = 15
+mode = "bw"
+muscle = "abs"
+
+# Diet versions, oldest first; each applies from its date.
+[[workouts.diet_versions]]
+from = "2026-09-01"
+label = "3 meals (~2,600 cal / ~150g protein)"
+
+[[workouts.diet_versions.meals]]
+id = "breakfast"
+name = "Breakfast"
+time = "morning"
+components = ["3 eggs", "2 slices toast", "1 banana", "300ml milk"]
+calories = 750.0
+protein = 40.0
+
+[[workouts.diet_versions.meals]]
+id = "lunch"
+name = "Lunch"
+time = "midday"
+components = ["2 cups rice", "150g chicken", "veg", "1 tbsp oil"]
+calories = 850.0
+protein = 50.0
+
+[[workouts.diet_versions.meals]]
+id = "snack"
+name = "Snack"
+time = "after training"
+components = ["Greek yogurt", "granola"]
+calories = 350.0
+protein = 20.0
+snack = true
+
+[[workouts.diet_versions.meals]]
+id = "dinner"
+name = "Dinner"
+time = "evening"
+components = ["salmon", "potatoes", "veg"]
+calories = 650.0
+protein = 40.0
+
+# Dated split updates (none here). Each runs once, on the first launch after it
+# is added and again after every import, as a program version dated that day.
+# Lifts matching cut_patterns / cut_names are removed on every launch; each
+# change applies to lifts with that name (optionally only on one day); pools
+# replace a pool's lifts. For example:
+#
+# [[workouts.split_updates]]
+# date = "2026-10-01"
+# cut_names = ["Pec fly"]
+# pools = [{ id = "squat", pool = ["Leg press", "Back squat"] }]
+#
+# [[workouts.split_updates.changes]]
+# name = "RDL"
+# day = "fri"
+# sets = 2
+# note = "Lighter this block."

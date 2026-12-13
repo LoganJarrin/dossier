@@ -1,0 +1,71 @@
+# A fixed six-day split for the program unit tests (generic lifts, not anyone's
+# real routine). Monday to Saturday are taken, so Sunday is the free weekday.
+from = "2000-01-01"
+
+[[days]]
+id = "mon"
+dow = 1
+title = "Chest + Back A"
+tag = "Push / Pull"
+exercises = [
+  { id = "mon-incline", name = "Incline press", sets = 4, rep_low = 6, rep_high = 10, muscle = "chest" },
+  { id = "mon-pulldown", name = "Lat pulldown", sets = 4, rep_low = 8, rep_high = 12, muscle = "back" },
+  { id = "mon-tbar", name = "T-bar row", sets = 3, rep_low = 8, rep_high = 12, muscle = "back" },
+  { id = "mon-crunch", name = "Cable crunch", sets = 3, rep_low = 10, rep_high = 15, muscle = "abs" },
+  { id = "mon-pecfly", name = "Pec fly", sets = 3, rep_low = 12, rep_high = 15, muscle = "chest" },
+]
+
+[[days]]
+id = "tue"
+dow = 2
+title = "Shoulders + Arms"
+tag = "Delts / Arms"
+exercises = [
+  { id = "tue-ohp", name = "Shoulder press", sets = 3, rep_low = 8, rep_high = 10, muscle = "shoulders" },
+  { id = "tue-lateral", name = "Cable lateral raise", sets = 4, rep_low = 12, rep_high = 20, muscle = "side delts", note = "Controlled eccentric." },
+  { id = "tue-pushdown", name = "Triceps pushdown", sets = 3, rep_low = 10, rep_high = 12, muscle = "triceps" },
+]
+
+[[days]]
+id = "wed"
+dow = 3
+title = "Legs A"
+tag = "Quads / Posterior"
+exercises = [
+  { id = "wed-hack", name = "Hack squat", sets = 3, rep_low = 8, rep_high = 12, muscle = "quads" },
+  { id = "wed-rdl", name = "RDL", sets = 3, rep_low = 8, rep_high = 10, muscle = "hamstrings" },
+  { id = "wed-calf", name = "Calf raise", sets = 3, rep_low = 12, rep_high = 15, muscle = "calves" },
+]
+
+[[days]]
+id = "thu"
+dow = 4
+title = "Chest + Back B"
+tag = "Push / Pull"
+exercises = [
+  { id = "thu-press", name = "Machine chest press", sets = 3, rep_low = 8, rep_high = 12, muscle = "chest" },
+  { id = "thu-pullup", name = "Pull-ups / pulldown", sets = 4, rep_low = 6, rep_high = 12, mode = "bw_plus", muscle = "back", variants = ["Pull-ups", "Neutral-grip pulldown"] },
+  { id = "thu-facepull", name = "Face pull", sets = 3, rep_low = 15, rep_high = 20, muscle = "rear delts" },
+]
+
+[[days]]
+id = "fri"
+dow = 5
+title = "Delts + Arms"
+tag = "Pump"
+exercises = [
+  { id = "fri-lateral", name = "Lateral raise", sets = 3, rep_low = 12, rep_high = 15, muscle = "side delts" },
+  { id = "fri-skull", name = "Skull crusher", sets = 3, rep_low = 10, rep_high = 12, muscle = "triceps" },
+  { id = "fri-hammer", name = "Hammer curl", sets = 3, rep_low = 10, rep_high = 12, muscle = "biceps" },
+  { id = "fri-ezcurl", name = "EZ-bar curl", sets = 3, rep_low = 8, rep_high = 12, muscle = "biceps" },
+]
+
+[[days]]
+id = "sat"
+dow = 6
+title = "Legs B"
+tag = "Quads / Posterior"
+exercises = [
+  { id = "sat-legpress", name = "Leg press", sets = 3, rep_low = 10, rep_high = 12, muscle = "quads" },
+  { id = "sat-legcurl", name = "Leg curl", sets = 3, rep_low = 10, rep_high = 12, muscle = "hamstrings" },
+]
